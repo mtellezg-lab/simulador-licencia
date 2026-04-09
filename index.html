@@ -24,6 +24,11 @@ button { padding: 12px; width: 100%; margin-top: 10px; font-size: 16px; }
 <button onclick="calcularResultado()">Ver resultado</button>
 
 <h3 id="resultado"></h3>
+<button onclick="calcularResultado()">Ver resultado</button>
+
+<h3 id="resultado"></h3>
+
+<button onclick="reiniciar()">Nuevo examen</button>
 
 <button onclick="compartir()">Compartir</button>
 
@@ -45,7 +50,15 @@ const preguntas = [
 { q:"Conductor agresivo?", opciones:["Competir","Dejar pasar","Acelerar"], correcta:1 }
 ];
 
-const seleccionadas = preguntas.sort(()=>0.5-Math.random()).slice(0,10);
+function mezclar(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
+
+const seleccionadas = mezclar([...preguntas]).slice(0, 10);
 const form = document.getElementById("quizForm");
 
 seleccionadas.forEach((p,i)=>{
@@ -69,6 +82,9 @@ document.getElementById("resultado").innerText=`Resultado: ${score}/10`;
 function compartir(){
 let url=window.location.href;
 window.open(`https://wa.me/?text=Practica aquí ${url}`);
+}
+function reiniciar() {
+    location.reload();
 }
 </script>
 
