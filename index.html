@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador Licencia</title>
+
+<link rel="manifest" href="manifest.json">
+
+<style>
+body { font-family: Arial; padding: 15px; max-width: 500px; margin: auto; }
+h2 { text-align: center; }
+.question { margin-bottom: 20px; }
+button { padding: 12px; width: 100%; margin-top: 10px; font-size: 16px; }
+</style>
+</head>
+
+<body>
+
+<h2>Simulador de Manejo</h2>
+
+<form id="quizForm"></form>
+
+<button onclick="calcularResultado()">Ver resultado</button>
+
+<h3 id="resultado"></h3>
+
+<button onclick="compartir()">Compartir</button>
+
+<script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+}
+
+const preguntas = [
+{ q:"¿Uso del cinturón?", opciones:["Más riesgo","Reduce lesiones","Solo evita multa"], correcta:1 },
+{ q:"Vehículo emergencia?", opciones:["Ignorar","Acelerar","Ceder paso"], correcta:2 },
+{ q:"Velocidad sin señal?", opciones:["40","50","60"], correcta:1 },
+{ q:"Celular al conducir?", opciones:["Sí","No","Manos libres"], correcta:2 },
+{ q:"Semáforo rojo?", opciones:["Pasar","Esperar","Claxon"], correcta:1 },
+{ q:"Línea continua?", opciones:["Rebasar","No rebasar","Peatones"], correcta:1 },
+{ q:"Llanta revienta?", opciones:["Frenar","Controlar volante","Girar"], correcta:1 },
+{ q:"Luz amarilla?", opciones:["Acelerar","Precaución","Frenar siempre"], correcta:1 },
+{ q:"Piso mojado?", opciones:["Acelerar","Igual","Reducir"], correcta:2 },
+{ q:"Conductor agresivo?", opciones:["Competir","Dejar pasar","Acelerar"], correcta:1 }
+];
+
+const seleccionadas = preguntas.sort(()=>0.5-Math.random()).slice(0,10);
+const form = document.getElementById("quizForm");
+
+seleccionadas.forEach((p,i)=>{
+let html=`<div class="question"><p>${i+1}. ${p.q}</p>`;
+p.opciones.forEach((op,j)=>{
+html+=`<label><input type="radio" name="q${i}" value="${j}"> ${op}</label><br>`;
+});
+html+=`</div>`;
+form.innerHTML+=html;
+});
+
+function calcularResultado(){
+let score=0;
+seleccionadas.forEach((p,i)=>{
+let s=document.querySelector(`input[name=q${i}]:checked`);
+if(s && parseInt(s.value)===p.correcta) score++;
+});
+document.getElementById("resultado").innerText=`Resultado: ${score}/10`;
+}
+
+function compartir(){
+let url=window.location.href;
+window.open(`https://wa.me/?text=Practica aquí ${url}`);
+}
+</script>
+
+</body>
+</html>
